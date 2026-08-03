@@ -62,13 +62,6 @@ Use these credentials to sign in and test different user flows:
   - Email: `user@foodie.com`
   - Password: `user123`
 
-- **System Admin Console** (View sales statistics daily trends, manage orders, add food items, manage coupons):
-  - Email: `admin@foodie.com`
-  - Password: `admin123`
-
-- **Delivery Partner Console** (Accept delivery tasks, trigger delivery workflows, view driver earnings history):
-  - Email: `delivery@foodie.com`
-  - Password: `delivery123`
 
 ## Technical Details
 
