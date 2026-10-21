@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Mail, Phone, MapPin, Send, MessageCircle } from 'lucide-react';
+import { Link } from 'react-router-dom';
 
 export default function Contact() {
   const [form, setForm] = useState({ name: '', email: '', message: '' });
@@ -13,8 +14,6 @@ export default function Contact() {
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 space-y-12">
-      
-      {/* Header */}
       <div className="text-center max-w-2xl mx-auto space-y-2">
         <h1 className="text-4xl font-extrabold text-dark-900 dark:text-white">Get in Touch</h1>
         <p className="text-dark-500 dark:text-dark-400 text-sm">
@@ -22,9 +21,14 @@ export default function Contact() {
         </p>
       </div>
 
+      <div className="flex justify-center">
+        <Link to="/support" className="inline-flex items-center gap-2 rounded-full bg-brand-500 px-5 py-2.5 text-sm font-semibold text-white shadow-md hover:bg-brand-600">
+          <MessageCircle className="h-4 w-4" />
+          Open live support chat
+        </Link>
+      </div>
+
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start max-w-5xl mx-auto">
-        
-        {/* Info Column */}
         <div className="lg:col-span-5 space-y-6">
           <div className="rounded-3xl bg-white border border-dark-100 p-6 dark:bg-dark-900 dark:border-dark-800 shadow-sm space-y-6">
             <h2 className="text-lg font-bold text-dark-900 dark:text-white">Support Channels</h2>
@@ -58,11 +62,9 @@ export default function Contact() {
                 <p className="text-dark-400 mt-0.5">56 Tech Parks, Indiranagar, Bangalore, IN</p>
               </div>
             </div>
-
           </div>
         </div>
 
-        {/* Form Column */}
         <div className="lg:col-span-7 rounded-3xl bg-white border border-dark-100 p-6 dark:bg-dark-900 dark:border-dark-800 shadow-sm">
           <h2 className="text-lg font-bold text-dark-900 dark:text-white mb-6 flex items-center gap-1.5">
             <MessageCircle className="h-5 w-5 text-brand-500" />
@@ -70,7 +72,7 @@ export default function Contact() {
           </h2>
 
           {success && (
-            <div className="rounded-2xl bg-emerald-50 border border-emerald-100 p-4 text-sm text-emerald-600 font-semibold mb-6 dark:bg-emerald-950/10 dark:border-emerald-900/30 dark:text-emerald-500">
+            <div className="rounded-2xl bg-emerald-50 border border-emerald-100 p-4 text-sm text-emerald-600 font-semibold mb-6 dark:bg-emerald-950/10 dark:border-emerald-900/30 dark:text-emerald-400">
               Message sent successfully! We will contact you soon.
             </div>
           )}
@@ -103,7 +105,7 @@ export default function Contact() {
                 required
                 value={form.message}
                 onChange={(e) => setForm({ ...form, message: e.target.value })}
-                className="w-full text-xs rounded-2xl border border-dark-200 bg-white py-3 px-4 focus:border-brand-500 focus:outline-none dark:border-dark-800 dark:bg-dark-955 dark:text-white"
+                className="w-full text-xs rounded-2xl border border-dark-200 bg-white py-3 px-4 focus:border-brand-500 focus:outline-none dark:border-dark-800 dark:bg-dark-950 dark:text-white"
               />
             </div>
 
@@ -116,9 +118,8 @@ export default function Contact() {
             </button>
           </form>
         </div>
-
       </div>
-
     </div>
   );
 }
+
